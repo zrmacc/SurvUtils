@@ -31,6 +31,10 @@ TabulateKM <- function(
     )
   
   # Events table.
+  if (!nrow(df) || !is.numeric(df$time) ||
+      any(!is.finite(df$time) | df$time < 0) ||
+      !(is.numeric(df$status) || is.logical(df$status)) ||
+      any(!df$status %in% 0:1)) stop("Supply nonnegative finite times and binary statuses.")
   out <- df %>%
     dplyr::arrange(time) %>%
     dplyr::group_by(time) %>%
@@ -40,12 +44,12 @@ TabulateKM <- function(
     ) %>% dplyr::ungroup()
   
   # Add initial row.
-  out <- rbind(c(0.00, 0, 0), out)
+  if (out$time[1L] > 0) out <- rbind(c(0.00, 0, 0), out)
   
   # Number at risk.
   n <- nrow(data)
   n_removed <- cumsum(out$censor + out$events)
-  out$nar <- n - c(0, n_removed[1:(nrow(out) - 1)])
+  out$nar <- n - c(0, n_removed[seq_len(nrow(out) - 1L)])
   
   # Critical value.
   z <- stats::qnorm(p = 1 - alpha / 2)
