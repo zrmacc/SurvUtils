@@ -1,7 +1,6 @@
 Package: SurvUtils
 Title: Utility Functions for Survival Analysis
-Version: 0.0.9.1
-Author: Zachary McCaw [aut, cre]
+Version: 0.0.9.2
 Maintainer: Zachary McCaw <zmccaw@alumni.harvard.edu>
 Authors@R: 
     person(given = "Zachary",

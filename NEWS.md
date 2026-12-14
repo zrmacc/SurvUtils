@@ -1,3 +1,8 @@
+## Version 0.0.9.2
+
+* Avoid duplicate time-zero rows and reject invalid Kaplan-Meier records.
+* Tabulate tied events and censoring by integer time indices.
+
 ## Version 0.9.0
 
 	* Added functions for estimation and inference on cumulative incidence curves (CICs).
