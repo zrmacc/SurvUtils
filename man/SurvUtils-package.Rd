@@ -8,6 +8,14 @@
 \description{
 Utility functions for survival analysis.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/zrmacc/SurvUtils}
+  \item Report bugs at \url{https://github.com/zrmacc/SurvUtils/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Zachary McCaw \email{zmccaw@alumni.harvard.edu} (\href{https://orcid.org/0000-0002-2006-9828}{ORCID})
 

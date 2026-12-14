@@ -79,7 +79,7 @@ Cstat <- function(
 #'
 #' C-statistic in the presence of censoring using inverse probability of
 #' censoring weighting. See Uno et al. (2011),
-#' <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3079915/>.
+#' \doi{10.1002/sim.4154}.
 #'
 #' @param train_data Data for estimating the censoring distribution. Must
 #'   include \code{status} and \code{time}.

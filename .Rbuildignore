@@ -1,3 +1,5 @@
 ^RMAUC\.Rproj$
 ^\.Rproj\.user$
 README
+
+^[.]github$

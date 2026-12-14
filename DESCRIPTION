@@ -32,6 +32,3 @@ LinkingTo:
 URL: https://github.com/zrmacc/SurvUtils
 BugReports: https://github.com/zrmacc/SurvUtils/issues
 VignetteBuilder: knitr
-VignetteEngine: knitr::rmarkdown
-VignetteIndexEntry: "Perturbation Bootstrap"
-VignetteSource: vignettes/perturbation_bootstrap.Rmd

@@ -34,5 +34,5 @@ Numeric weighted C-statistic (between 0 and 1).
 \description{
 C-statistic in the presence of censoring using inverse probability of
 censoring weighting. See Uno et al. (2011),
-\url{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3079915/}.
+\doi{10.1002/sim.4154}.
 }
