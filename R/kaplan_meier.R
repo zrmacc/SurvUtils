@@ -35,14 +35,14 @@ TabulateKM <- function(
       any(!is.finite(df$time) | df$time < 0) ||
       !(is.numeric(df$status) || is.logical(df$status)) ||
       any(!df$status %in% 0:1)) stop("Supply nonnegative finite times and binary statuses.")
-  out <- df %>%
-    dplyr::arrange(time) %>%
-    dplyr::group_by(time) %>%
-    dplyr::summarise(
-      censor = sum(status == 0),
-      events = sum(status == 1)
-    ) %>% dplyr::ungroup()
-  
+  times <- sort(unique(df$time))
+  group <- match(df$time, times)
+  out <- dplyr::as_tibble(data.frame(
+    time = times,
+    censor = tabulate(group[df$status == 0], nbins = length(times)),
+    events = tabulate(group[df$status == 1], nbins = length(times))
+  ))
+
   # Add initial row.
   if (out$time[1L] > 0) out <- rbind(c(0.00, 0, 0), out)
   
